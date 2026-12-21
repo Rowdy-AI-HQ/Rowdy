@@ -1,15 +1,12 @@
 {
   "name": "rowdy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "description": "Rowdy - the AI module for the Rowdy ecosystem, by Jayden Imel. No keys in source.",
   "type": "module",
-  "description": "Rowdy — the AI module for the Rowdy ecosystem. No keys in source.",
-  "author": "Jayden Imel <palmyflask@outlook.com>",
-  "homepage": "https://palmyflask.github.io/Rowdy-Website/",
-  "repository": { "type": "git", "url": "https://github.com/palmyflask/Rowdy.git" },
-  "main": "src/index.js",
-  "scripts": {
-    "start": "node src/index.js",
-    "check": "node --check src/index.js && node --check src/ai.js"
-  }
+  "main": "src/ai.js",
+  "exports": { ".": "./src/ai.js" },
+  "bin": { "rowdy": "src/index.js" },
+  "scripts": { "start": "node src/index.js", "test": "node --test" },
+  "engines": { "node": ">=18" }
 }
