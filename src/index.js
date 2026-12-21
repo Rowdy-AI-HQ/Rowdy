@@ -1,13 +1,17 @@
-// Rowdy — AI module entry point.
-// Owner: Jayden Imel <palmyflask@outlook.com>
-import { askRowdy, isConfigured, loadConfig } from "./ai.js";
-
-export { askRowdy, isConfigured, loadConfig };
-
-const isMain = import.meta.url === "file://" + process.argv[1];
-if (isMain) {
-  const prompt = process.argv.slice(2).join(" ") || "Say hello from Rowdy.";
-  const result = await askRowdy(prompt);
-  console.log(JSON.stringify(result, null, 2));
-  process.exitCode = result.ok ? 0 : 1;
+#!/usr/bin/env node
+// Rowdy AI command line entry point.
+// Usage: node src/index.js "Say hello from Rowdy."
+// Optional provider key via ROWDY_AI_API_KEY / OPENAI_API_KEY (see .env.example).
+// With no key, Rowdy answers locally — no setup needed.
+import { createRowdy } from "./ai.js";
+const args = process.argv.slice(2);
+if (args.includes("--help") || args.includes("-h")) {
+  console.log("Usage: node src/index.js <message>");
+  console.log("Example: node src/index.js \"deal me a card\"");
+  console.log("Env: ROWDY_AI_API_KEY (optional), ROWDY_AI_BASE_URL, ROWDY_AI_MODEL");
+  process.exit(0);
 }
+const message = args.join(" ").trim() || "hello";
+const result = await createRowdy().chat(message);
+console.log(result.reply);
+console.error("[rowdy] source=" + result.source + (result.model ? " model=" + result.model : ""));
