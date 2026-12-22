@@ -1,0 +1,19 @@
+{
+  "name": "rowdy-voice-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rowdy Voice TypeScript client example (AI voice, not a real human)",
+  "type": "module",
+  "scripts": {
+    "start": "tsx rowdy-voice-client.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
