@@ -37,7 +37,7 @@ pub fn sentence_pause_ms(sentence: &str) -> u64 {
 }
 
 pub async fn ask_rowdy(message: &str) -> Result<String, Box<dyn std::error::Error>> {
-    let client = reqwest::Client::new();
+    let client = reqwest::Client::builder().user_agent("RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/rust)").build()?;
     let data: serde_json::Value = client
         .post(format!("{API_BASE}/chat"))
         .json(&serde_json::json!({ "message": message }))
