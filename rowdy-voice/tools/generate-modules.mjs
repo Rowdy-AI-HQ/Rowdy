@@ -44,7 +44,7 @@ for (const name of ROOT_JS) {
 for (const [rel, body] of Object.entries(files)) {
   const target = join(voiceRoot, rel);
   mkdirSync(dirname(target), { recursive: true });
-  const fixed = body.replaceAll("../../rowdy-voice.js", "../rowdy-voice.js");
+  const fixed = body.replaceAll("../../rowdy-voice.js", "../rowdy-voice.js").split('join("' + String.fromCharCode(10) + '")').join('join(String.fromCharCode(10))');
   writeFileSync(target, fixed.endsWith("\n") ? fixed : fixed + "\n");
 }
 console.log("wrote 100 subfolder files (10 languages x 10 subfolders)");
