@@ -1,15 +1,20 @@
-# Rowdy Voice AI
+# Rowdy Voice — AI voice, not a real human
 
-Real voice for Rowdy in the browser — no keys in source.
+Human-like AI voice for Rowdy in the browser — not a real human, and no keys in source. Default: free Kokoro Heart (`af_heart`) at natural rate 0.96 and pitch 1.0, with brief pauses between sentences; the voice picker puts Kokoro and human-like browser voices first, and browser speech is the fallback.
 
 - **Speech in:** Web Speech API `SpeechRecognition` / `webkitSpeechRecognition`, with live interim transcript.
 - **Brain:** Rowdy **APIv2** — `POST https://apiv2.areturns13.workers.dev/chat` with `{ "message": "..." }`; the reply text (`reply`/`response`/…) is shown and spoken. An empty/error reply is reported, never faked.
-- **Speech out:** Web Speech API `speechSynthesis`.
+- **Speech out:** free Kokoro AI voice (`af_heart` by default); Web Speech API `speechSynthesis` fallback.
 - **Voice screen:** black screen, big blue/white orb in the center (animated while listening / thinking / speaking, `prefers-reduced-motion` respected), ☰ menu and ⚙ settings at the top, ✕ close, an **Ask Rowdy** pill at the bottom, and a mute-mic button. Tap the orb to talk, tap again (or menu → Stop) to stop; mute stops listening and speaking.
 
 Live in palmAi: https://rowdy-ai-hq.github.io/Card-a-Rowt/ — tap the 🎙 voice button in the composer. The same module is vendored there as `palmAi/assets/rowdy-voice.js` (Card-a-Rowt repo); keep the two copies in sync.
 
+## Language starter clients (10)
+
+Each folder has one real, runnable starter voice-client example that asks the Rowdy API and splits the reply into sentences with natural pauses for text-to-speech: `js/rowdy-voice-client.js`, `ts/rowdy-voice-client.ts`, `python/rowdy_voice_client.py`, `rust/main.rs`, `go/main.go`, `java/RowdyVoiceClient.java`, `kotlin/RowdyVoiceClient.kt`, `swift/RowdyVoiceClient.swift`, `csharp/Program.cs`, and `php/rowdy-voice-client.php`.
+
 ## Use it
+
 
 ```html
 <button id="micBtn">🎙</button>
@@ -54,4 +59,4 @@ Speech is unlocked inside the tap gesture (orb / Ask Rowdy send / voice button /
 | [EasySpeech](https://github.com/leaonline/easy-speech) | speechSynthesis wrapper | No license detected by GitHub | No server, no key | Same native synthesis underneath | No gain over our own unlock/chunk code; license unclear |
 | [piper-tts-web](https://github.com/Mintplex-Labs/piper-tts-web) | Piper TTS models in browser | No license detected by GitHub | No server, no key; voice model download | WASM, robotic voices | Kokoro sounds better and is Apache-2.0 |
 
-Fallback rule: native speech first; only on failure/unsupported does Rowdy Voice lazy-load Kokoro-JS from jsDelivr (`kokoro-js@1.2.1`, q8, WASM, voice `af_heart`) and play it through the gesture-unlocked audio element, with a status line while the model downloads.
+Default rule: free Kokoro Heart AI voice first (lazy-loaded, not a real human); only on failure/unsupported does Rowdy Voice fall back to native browser speech, human-like voices first from jsDelivr (`kokoro-js@1.2.1`, q8, WASM, voice `af_heart`) and play it through the gesture-unlocked audio element, with a status line while the model downloads.
