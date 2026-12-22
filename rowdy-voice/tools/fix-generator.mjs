@@ -9,13 +9,14 @@ if (!t.includes("bridge newline fix")) {
   const anchor = 'const fixed = body.replaceAll("../../rowdy-voice.js", "../rowdy-voice.js");';
   if (!t.includes(anchor)) { console.error("anchor miss"); process.exit(1); }
   t = t.replace(anchor, anchor + `
-  // bridge newline fix: module sources wrote join("<newline>") literally
-  const fixed2 = fixed.split('join("\n")').join('join("\\\\n")')
-    .split('joinToString("\n")').join('joinToString("\\\\n")')
-    .split('implode("\n"').join('implode("\\\\n"')
-    .split('joined(separator: "\n")').join('joined(separator: "\\\\n")')
-    .split('String.join("\n"').join('String.join("\\\\n"')
-    .split('strings.Join(lines, "\n")').join('strings.Join(lines, "\\\\n")');`);
+  // bridge newline fix: module sources wrote a literal newline in join()
+  const NL = String.fromCharCode(10);
+  const fixed2 = fixed.split('join("' + NL + '")').join('join("\\\\n")')
+    .split('joinToString("' + NL + '")').join('joinToString("\\\\n")')
+    .split('implode("' + NL + '"').join('implode("\\\\n"')
+    .split('joined(separator: "' + NL + '")').join('joined(separator: "\\\\n")')
+    .split('String.join("' + NL + '"').join('String.join("\\\\n"')
+    .split('strings.Join(lines, "' + NL + '")').join('strings.Join(lines, "\\\\n")');`);
   t = t.replace("writeFileSync(target, fixed", "writeFileSync(target, fixed2");
   t = t.replace("fixed.endsWith", "fixed2.endsWith");
 }
@@ -28,4 +29,6 @@ if (!t.includes("protocol root fix")) {
 }
 writeFileSync(file, t);
 console.log("generator patched");
+
+
 
