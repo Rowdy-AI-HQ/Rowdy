@@ -11,7 +11,7 @@ Live in palmAi: https://rowdy-ai-hq.github.io/Card-a-Rowt/ — tap the 🎙 voic
 
 ## Language starter clients (10)
 
-Each folder has one real, runnable starter voice-client example that asks the Rowdy API and splits the reply into sentences with natural pauses for text-to-speech: `js/rowdy-voice-client.js`, `ts/rowdy-voice-client.ts`, `python/rowdy_voice_client.py`, `rust/main.rs`, `go/main.go`, `java/RowdyVoiceClient.java`, `kotlin/RowdyVoiceClient.kt`, `swift/RowdyVoiceClient.swift`, `csharp/Program.cs`, and `php/rowdy-voice-client.php`.
+Each folder has a README with run + TTS steps, a build/package file where needed, and one real, runnable starter voice-client example. All 10 work with the shared JS file: they call the same APIv2 endpoint and Kokoro settings from `protocol.json` / `ROWDY_VOICE_PROTOCOL` in `rowdy-voice.js` (af_heart, rate 0.96, pitch 1.0, sentence pauses), and the JS bridge example (`js/rowdy-voice-bridge.js` + `js/bridge.html`) speaks any client reply in the browser. Clients: `js/rowdy-voice-client.js`, `ts/rowdy-voice-client.ts`, `python/rowdy_voice_client.py`, `rust/main.rs`, `go/main.go`, `java/RowdyVoiceClient.java`, `kotlin/RowdyVoiceClient.kt`, `swift/RowdyVoiceClient.swift`, `csharp/Program.cs`, and `php/rowdy-voice-client.php`.
 
 ## Use it
 
