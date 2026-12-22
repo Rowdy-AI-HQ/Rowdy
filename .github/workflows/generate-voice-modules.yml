@@ -1,0 +1,60 @@
+name: generate-voice-modules
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Generate 100 subfolder files and move JS into js/
+        run: node rowdy-voice/tools/generate-modules.mjs
+      - name: Verify counts, protocol, JS modules
+        run: |
+          node --test rowdy-voice/js/protocol.test.js rowdy-voice/js/tests/voice.test.js
+          test ! -e rowdy-voice/rowdy-voice.js
+          test -e rowdy-voice/js/rowdy-voice.js
+          test -e rowdy-voice/protocol.json
+          count=$(find rowdy-voice -mindepth 2 -maxdepth 2 -type d -path 'rowdy-voice/*/*' | grep -E '/(src|api|tts|stt|voices|config|cli|tests|examples|bridge)$' | wc -l)
+          echo "subfolders: $count"
+          test "$count" -eq 100
+      - name: Verify Python modules
+        run: python3 rowdy-voice/python/tests/test_voice.py
+      - name: Verify Go modules
+        working-directory: rowdy-voice/go
+        run: go test ./...
+      - name: Verify PHP modules
+        run: php rowdy-voice/php/tests/test-voice.php
+      - name: Verify Java modules
+        working-directory: rowdy-voice/java
+        run: |
+          javac -d /tmp/voice-out $(find . -name '*.java')
+          java -cp /tmp/voice-out tests.VoiceTest
+      - name: Verify Rust modules
+        working-directory: rowdy-voice/rust
+        run: cargo test
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Generate 100 voice subfolders, move JS files into js/"
+            git push
+          fi
