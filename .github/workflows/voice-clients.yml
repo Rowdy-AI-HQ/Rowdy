@@ -1,0 +1,36 @@
+name: voice-clients
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "rowdy-voice/**"
+      - ".github/workflows/voice-clients.yml"
+jobs:
+  run-js-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run JS client against APIv2
+        working-directory: rowdy-voice/js
+        run: |
+          out="$(node rowdy-voice-client.js "Say hello in one short sentence.")"
+          echo "JS reply: $out"
+          test -n "$out"
+      - name: Run Python client against APIv2
+        working-directory: rowdy-voice/python
+        run: |
+          out="$(python3 rowdy_voice_client.py "Say hello in one short sentence.")"
+          echo "Python reply: $out"
+          test -n "$out"
+      - name: Pipe Python reply through JS bridge
+        run: |
+          out="$(python3 rowdy-voice/python/rowdy_voice_client.py "Say hello in one short sentence." | node rowdy-voice/js/rowdy-voice-bridge.js)"
+          echo "Bridge sentences: $out"
+          test -n "$out"
