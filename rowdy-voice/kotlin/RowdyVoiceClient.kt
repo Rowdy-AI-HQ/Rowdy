@@ -47,7 +47,7 @@ private fun jsonField(json: String, field: String): String {
 
 fun askRowdy(message: String): String {
     val req = HttpRequest.newBuilder(URI.create(RowdyVoice.API_BASE + "/chat"))
-        .header("Content-Type", "application/json")
+        .header("Content-Type", "application/json").header("Accept", "application/json").header("User-Agent", "RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/kotlin)")
         .POST(HttpRequest.BodyPublishers.ofString(
             "{\"message\":\"" + jsonEscape(message) + "\"}"))
         .build()
