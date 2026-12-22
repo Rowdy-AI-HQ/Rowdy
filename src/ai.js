@@ -3,7 +3,7 @@
 // (ROWDY_AI_API_KEY / OPENAI_API_KEY, see .env.example). The key is
 // optional: with no key, or when the provider fails, Rowdy answers with
 // the local logic below, so chat always works in Node, browser or Worker.
-export const SYSTEM_PROMPT =
+import { resolveRowdyModel, DEFAULT_ROWDY_MODEL, ROWDY_MODELS, listRowdyModels } from "../models/index.js"; export { DEFAULT_ROWDY_MODEL, ROWDY_MODELS, listRowdyModels, resolveRowdyModel }; // Default system prompt is Rowdy 3.0 (highest/best). Each tier in models/ // has its own prompt, temperature, and max tokens; same base model honesty // is documented in models/README.md. export const SYSTEM_PROMPT =
   "You are Rowdy, the friendly AI module for the Rowdy ecosystem by Jayden Imel. " +
   "The ecosystem is the Rowdy website, the Card-a-Rowt card app, APIv2 (Cloudflare Worker), " +
   "APIv3 (gateway) and APIv30 (runner). Be concise, warm and helpful.";
@@ -84,7 +84,7 @@ export function createRowdy(options) {
   const config = loadConfig(opts.env);
   const apiKey = opts.apiKey || config.apiKey;
   const baseUrl = (opts.baseUrl || config.baseUrl).replace(/\/$/, "");
-  const model = opts.model || config.model;
+  const tier = resolveRowdyModel(opts.rowdyModel || opts.tier || (opts.model && String(opts.model).startsWith("rowdy-") ? opts.model : undefined));   if (!tier) throw new Error("unknown_model: use rowdy-1.0, rowdy-1.5, rowdy-2.0, rowdy-2.5, or rowdy-3.0");   const model = opts.providerModel || (opts.model && !String(opts.model).startsWith("rowdy-") ? opts.model : config.model);
   const fetchImpl = opts.fetchImpl || (typeof fetch !== "undefined" ? fetch : null);
   const timeoutMs = opts.timeoutMs || 15000;
   async function chat(input) {
@@ -93,7 +93,7 @@ export function createRowdy(options) {
     const lastUser = [...messages].reverse().find((m) => m.role === "user") || messages[messages.length - 1];
     if (!apiKey || !fetchImpl) {
       const reply = localReply(lastUser.content, opts);
-      return { ok: true, reply, response: reply, source: "local", model: null };
+      return { ok: true, reply, response: reply, source: "local", model: tier.id, modelLabel: tier.label, baseModel: null, temperature: tier.temperature, maxTokens: tier.maxTokens };
     }
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
@@ -102,20 +102,20 @@ export function createRowdy(options) {
         method: "POST",
         signal: controller ? controller.signal : undefined,
         headers: { "content-type": "application/json", authorization: "Bearer " + apiKey },
-        body: JSON.stringify({ model, messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages] }),
+        body: JSON.stringify({ model, temperature: tier.temperature, max_tokens: tier.maxTokens, messages: [{ role: "system", content: tier.systemPrompt }, ...messages] }),
       });
       if (!res.ok) throw new Error("provider_status_" + res.status);
       const data = await res.json();
       const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
       if (!reply) throw new Error("provider_empty_reply");
       const clean = String(reply).trim();
-      return { ok: true, reply: clean, response: clean, source: "provider", model };
+      return { ok: true, reply: clean, response: clean, source: "provider", model: tier.id, modelLabel: tier.label, baseModel: model, temperature: tier.temperature, maxTokens: tier.maxTokens };
     } catch (err) {
       const reply = localReply(lastUser.content, opts);
-      return { ok: true, reply, response: reply, source: "local-fallback", model, providerError: String((err && err.message) || err) };
+      return { ok: true, reply, response: reply, source: "local-fallback", model: tier.id, modelLabel: tier.label, baseModel: model, temperature: tier.temperature, maxTokens: tier.maxTokens, providerError: String((err && err.message) || err) };
     } finally { if (timer) clearTimeout(timer); }
   }
-  return { chat, localReply, normalizeMessages, mode: apiKey ? "provider-with-local-fallback" : "local", model: apiKey ? model : null };
+  return { chat, localReply, normalizeMessages, mode: apiKey ? "provider-with-local-fallback" : "local", model: tier.id, modelLabel: tier.label, rowdyModel: tier, baseModel: apiKey ? model : null, temperature: tier.temperature, maxTokens: tier.maxTokens };
 }
 export async function chat(input, options) { return createRowdy(options).chat(input); }
 // Preserved original entry point; now always answers (local fallback).
