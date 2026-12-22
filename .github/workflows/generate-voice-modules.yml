@@ -22,7 +22,9 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Generate 100 subfolder files and move JS into js/
-        run: node rowdy-voice/tools/generate-modules.mjs
+        run: |
+          node rowdy-voice/tools/fix-generator.mjs
+          node rowdy-voice/tools/generate-modules.mjs
       - name: Verify counts, protocol, JS modules
         run: |
           node --test rowdy-voice/js/protocol.test.js rowdy-voice/js/tests/voice.test.js
@@ -58,3 +60,4 @@ jobs:
             git commit -m "Generate 100 voice subfolders, move JS files into js/"
             git push
           fi
+
