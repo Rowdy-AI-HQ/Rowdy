@@ -1,0 +1,52 @@
+{
+  "name": "rowdy-voice",
+  "version": 1,
+  "label": "AI voice — not a real human",
+  "api": {
+    "base": "https://apiv2.areturns13.workers.dev",
+    "chatPath": "/chat",
+    "method": "POST",
+    "request": {
+      "message": "string"
+    },
+    "replyFields": [
+      "reply",
+      "response",
+      "message",
+      "text"
+    ]
+  },
+  "voice": {
+    "engine": "kokoro",
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "dtype": "q8",
+    "device": "wasm",
+    "voice": "af_heart",
+    "rate": 0.96,
+    "pitch": 1,
+    "fallback": "browser speechSynthesis, human-like voices first"
+  },
+  "pausesMs": {
+    "period": 320,
+    "question": 420,
+    "exclamation": 420,
+    "semicolon": 220,
+    "colon": 220,
+    "comma": 160,
+    "default": 120
+  },
+  "clients": [
+    "js",
+    "ts",
+    "python",
+    "rust",
+    "go",
+    "java",
+    "kotlin",
+    "swift",
+    "csharp",
+    "php"
+  ],
+  "jsFile": "rowdy-voice.js",
+  "bridge": "js/bridge.html"
+}
