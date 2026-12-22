@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRowdyVoice, extractReply, voiceSupport, recognitionErrorMessage, chunkText, APIV2_BASE } from './rowdy-voice.js';
+import { createRowdyVoice, extractReply, voiceSupport, recognitionErrorMessage, chunkText, APIV2_BASE, DEFAULT_VOICE, NATURAL_RATE, NATURAL_PITCH, sortHumanVoices, sentencePauseMs } from './rowdy-voice.js';
 
 class FakeRecognition {
   start() {
