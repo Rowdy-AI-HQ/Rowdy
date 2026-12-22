@@ -6,8 +6,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const file = join(here, "generate-modules.mjs");
 let t = readFileSync(file, "utf8");
 if (!t.includes("bridge newline fix")) {
-  const anchor = 'const fixed = body.replaceAll("../../rowdy-voice.js", "../rowdy-voice.js");';
-  if (!t.includes(anchor)) { console.error("anchor miss"); process.exit(1); }
+  const anchorLine = t.split(String.fromCharCode(10)).find((x) => x.includes('const fixed ='));
+  if (!anchorLine) { console.error('anchor miss'); process.exit(1); }
+  const anchor = anchorLine;
   t = t.replace(anchor, anchor + `
   // bridge newline fix: module sources wrote a literal newline in join()
   const NL = String.fromCharCode(10);
@@ -29,6 +30,14 @@ if (!t.includes("protocol root fix")) {
 }
 writeFileSync(file, t);
 console.log("generator patched");
+
+
+
+
+
+
+
+
 
 
 
