@@ -13,6 +13,7 @@ if (!t.includes("bridge newline fix")) {
   // bridge newline fix: module sources wrote a literal newline in join()
   const NL = String.fromCharCode(10);
   const fixed2 = fixed.split('join("' + NL + '")').join('join("\\\\n")')
+    .split('"' + NL + '".join').join('"\\\\n".join')
     .split('joinToString("' + NL + '")').join('joinToString("\\\\n")')
     .split('implode("' + NL + '"').join('implode("\\\\n"')
     .split('joined(separator: "' + NL + '")').join('joined(separator: "\\\\n")')
@@ -30,19 +31,3 @@ if (!t.includes("protocol root fix")) {
 }
 writeFileSync(file, t);
 console.log("generator patched");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.split('"' + NL + '".join').join('"\\\\n".join')
