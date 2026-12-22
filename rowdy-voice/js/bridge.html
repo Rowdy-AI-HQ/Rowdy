@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowdy Voice JS Bridge — AI voice, not a real human</title>
+<style>body{font-family:system-ui,sans-serif;background:#05070d;color:#fff;max-width:760px;margin:40px auto;padding:0 20px}input,textarea,button{font:inherit;padding:12px;border-radius:12px}input,textarea{width:100%;box-sizing:border-box;margin:8px 0;background:#111827;color:#fff;border:1px solid #334155}button{background:#2563eb;color:#fff;border:0;cursor:pointer;margin-right:8px}#out{white-space:pre-wrap;background:#0b1220;padding:16px;border-radius:12px;min-height:60px}</style>
+</head>
+<body>
+<h1>Rowdy Voice JS Bridge</h1>
+<p>AI voice — not a real human. This page bridges any Rowdy Voice language client to the shared browser voice in <code>../rowdy-voice.js</code>: same APIv2 endpoint and Kokoro settings from <code>../protocol.json</code> (af_heart, rate 0.96, pitch 1.0, sentence pauses).</p>
+<p id="proto">Loading protocol…</p>
+<label>Ask Rowdy (APIv2) and speak the reply<input id="msg" value="Hello Rowdy, say hi in one short sentence."></label>
+<button id="ask" type="button">Ask + speak</button>
+<label>Or paste reply sentences from another client (python/rust/go/java/kotlin/swift/csharp/php/ts)<textarea id="text" rows="4">Hi, I am Rowdy. This is my AI voice, not a real human. How natural does this sound?</textarea></label>
+<button id="speak" type="button">Speak pasted text</button>
+<button id="stop" type="button">Stop</button>
+<p id="out" aria-live="polite"></p>
+<script type="module">
+import { createBridge, loadProtocol } from "./rowdy-voice-bridge.js";
+const bridge = createBridge();
+const out = document.getElementById("out");
+loadProtocol().then((p) => { document.getElementById("proto").textContent = p.label + " · " + p.api.base + p.api.chatPath + " · " + p.voice.engine + " " + p.voice.voice + " rate " + p.voice.rate + " pitch " + p.voice.pitch; });
+document.getElementById("ask").onclick = async () => { out.textContent = "Asking Rowdy…"; try { const r = await bridge.askAndSpeak(document.getElementById("msg").value, { onReply: (t) => { out.textContent = t; } }); out.textContent = r.reply + (r.spoke ? "\n[spoken]" : "\n[speech failed]"); } catch (e) { out.textContent = "Error: " + e.message; } };
+document.getElementById("speak").onclick = async () => { const text = document.getElementById("text").value; out.textContent = "Speaking…"; const ok = await bridge.speakText(text); out.textContent = text + (ok ? "\n[spoken]" : "\n[speech failed]"); };
+document.getElementById("stop").onclick = () => bridge.stop();
+</script>
+</body>
+</html>
