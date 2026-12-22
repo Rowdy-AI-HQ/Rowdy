@@ -40,7 +40,7 @@ func sentencePauseMs(_ sentence: String) -> UInt64 {
 func askRowdy(_ message: String) async throws -> String {
     var req = URLRequest(url: URL(string: RowdyVoice.apiBase + "/chat")!)
     req.httpMethod = "POST"
-    req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    req.setValue("application/json", forHTTPHeaderField: "Content-Type"); req.setValue("application/json", forHTTPHeaderField: "Accept"); req.setValue("RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/swift)", forHTTPHeaderField: "User-Agent")
     req.httpBody = try JSONSerialization.data(withJSONObject: ["message": message])
     let (data, response) = try await URLSession.shared.data(for: req)
     if let http = response as? HTTPURLResponse, http.statusCode != 200 {
