@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const file = join(here, "generate-modules.mjs");
 let t = readFileSync(file, "utf8");
-if (!t.includes("bridge newline fix")) {
+if (true) { // bridge newline fix v2
   const anchorLine = t.split(String.fromCharCode(10)).find((x) => x.includes('const fixed ='));
   if (!anchorLine) { console.error('anchor miss'); process.exit(1); }
   const anchor = anchorLine;
@@ -31,3 +31,4 @@ if (!t.includes("protocol root fix")) {
 }
 writeFileSync(file, t);
 console.log("generator patched");
+
