@@ -32,7 +32,7 @@ public static class RowdyVoice
 
     public static async Task<string> AskRowdy(string message)
     {
-        using var http = new HttpClient();
+        using var http = new HttpClient(); http.DefaultRequestHeaders.UserAgent.ParseAdd("RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/csharp)"); http.DefaultRequestHeaders.Accept.ParseAdd("application/json");
         using var res = await http.PostAsJsonAsync(ApiBase + "/chat", new { message });
         res.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync());
