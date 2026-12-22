@@ -1,0 +1,23 @@
+name: generate-model-files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate model folders and image-generation
+        run: node tools/generate-model-files.mjs
+      - name: Test all model folders
+        run: node --test $(find models -name '*.test.js' | sort)
+      - name: Commit generated files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add models
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Expand Rowdy model folders and image-generation (generated)'; git push; fi
