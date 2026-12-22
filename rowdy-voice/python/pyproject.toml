@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rowdy-voice-python"
+version = "1.0.0"
+description = "Rowdy Voice Python client example (AI voice, not a real human)"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["rowdy_voice_client"]
