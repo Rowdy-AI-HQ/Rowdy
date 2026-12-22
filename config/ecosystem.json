@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Rowdy ecosystem",
+  "version": 1,
+  "organization": "https://github.com/Rowdy-AI-HQ",
+  "sharedConfig": "config/ecosystem.json",
+  "apiFlow": [
+    "Rowdy-Website",
+    "Card-a-Rowt",
+    "APIv3",
+    "APIv2",
+    "Rowdy"
+  ],
+  "apiFlowDescription": "Website/Card -> APIv3 gateway -> APIv2 service -> Rowdy AI logic (mirrored in APIv2 POST /chat; Rowdy module also consumed directly by APIv30)",
+  "runner": {
+    "repo": "APIv30",
+    "commands": ["npm install", "node src/index.js all", "node src/index.js health", "node src/index.js gateway", "node src/index.js chat \"hello\"", "node src/index.js serve --port 3001"]
+  },
+  "cloudflare": {
+    "repo": "Rowdy-Cloudflare",
+    "deploy": "Deploy APIv2/APIv3/website Workers from Rowdy-Cloudflare (see its docs/DEPLOY.md) or npx wrangler deploy in APIv2/APIv3; verify /health after deploy."
+  },
+  "healthDashboard": {
+    "website": "https://rowdy-ai-hq.github.io/Rowdy-Website/",
+    "ecosystem": "https://rowdy-ai-hq.github.io/Rowdy-Website/ecosystem.html",
+    "usage": "https://rowdy-usage.areturns13.workers.dev/",
+    "gatewayHealth": "https://apiv3.areturns13.workers.dev/health",
+    "apiHealth": "https://apiv2.areturns13.workers.dev/health",
+    "gatewayApiHealth": "https://apiv3.areturns13.workers.dev/api/health",
+    "websiteThroughGateway": "https://apiv3.areturns13.workers.dev/site/"
+  },
+  "repos": [
+    {"name": "Rowdy", "role": "AI module", "repo": "https://github.com/Rowdy-AI-HQ/Rowdy", "readme": "https://github.com/Rowdy-AI-HQ/Rowdy#readme", "config": "https://github.com/Rowdy-AI-HQ/Rowdy/blob/main/config/ecosystem.json"},
+    {"name": "Rowdy-Website", "role": "Website", "repo": "https://github.com/Rowdy-AI-HQ/Rowdy-Website", "readme": "https://github.com/Rowdy-AI-HQ/Rowdy-Website#readme", "config": "https://github.com/Rowdy-AI-HQ/Rowdy-Website/blob/main/config/ecosystem.json", "live": "https://rowdy-ai-hq.github.io/Rowdy-Website/", "health": "https://apiv3.areturns13.workers.dev/health"},
+    {"name": "APIv30", "role": "Runner", "repo": "https://github.com/Rowdy-AI-HQ/APIv30", "readme": "https://github.com/Rowdy-AI-HQ/APIv30#readme", "config": "https://github.com/Rowdy-AI-HQ/APIv30/blob/main/config/ecosystem.json", "health": "https://apiv3.areturns13.workers.dev/health"},
+    {"name": "APIv3", "role": "Gateway", "repo": "https://github.com/Rowdy-AI-HQ/APIv3", "readme": "https://github.com/Rowdy-AI-HQ/APIv3#readme", "config": "https://github.com/Rowdy-AI-HQ/APIv3/blob/main/config/ecosystem.json", "live": "https://apiv3.areturns13.workers.dev", "health": "https://apiv3.areturns13.workers.dev/health"},
+    {"name": "Rowdy-Cloudflare", "role": "Cloudflare deploy", "repo": "https://github.com/Rowdy-AI-HQ/Rowdy-Cloudflare", "readme": "https://github.com/Rowdy-AI-HQ/Rowdy-Cloudflare#readme", "config": "https://github.com/Rowdy-AI-HQ/Rowdy-Cloudflare/blob/main/config/ecosystem.json", "health": "https://apiv2.areturns13.workers.dev/health"},
+    {"name": "APIv2", "role": "API service", "repo": "https://github.com/Rowdy-AI-HQ/APIv2", "readme": "https://github.com/Rowdy-AI-HQ/APIv2#readme", "config": "https://github.com/Rowdy-AI-HQ/APIv2/blob/main/config/ecosystem.json", "live": "https://apiv2.areturns13.workers.dev", "health": "https://apiv2.areturns13.workers.dev/health"},
+    {"name": "Card-a-Rowt", "role": "App", "repo": "https://github.com/Rowdy-AI-HQ/Card-a-Rowt", "readme": "https://github.com/Rowdy-AI-HQ/Card-a-Rowt#readme", "config": "https://github.com/Rowdy-AI-HQ/Card-a-Rowt/blob/main/config/ecosystem.json", "live": "https://rowdy-ai-hq.github.io/Card-a-Rowt/", "health": "https://apiv3.areturns13.workers.dev/health"}
+  ]
+}
