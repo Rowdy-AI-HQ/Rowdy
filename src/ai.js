@@ -3,7 +3,7 @@
 // (ROWDY_AI_API_KEY / OPENAI_API_KEY, see .env.example). The key is
 // optional: with no key, or when the provider fails, Rowdy answers with
 // the local logic below, so chat always works in Node, browser or Worker.
-import { resolveRowdyModel, DEFAULT_ROWDY_MODEL, ROWDY_MODELS, listRowdyModels } from "../models/index.js"; export { DEFAULT_ROWDY_MODEL, ROWDY_MODELS, listRowdyModels, resolveRowdyModel }; // Default system prompt is Rowdy 3.0 (highest/best). Each tier in models/ // has its own prompt, temperature, and max tokens; same base model honesty // is documented in models/README.md. export const SYSTEM_PROMPT =
+import { resolveRowdyModel, DEFAULT_ROWDY_MODEL, ROWDY_MODELS, listRowdyModels } from "../models/index.js"; export { DEFAULT_ROWDY_MODEL, ROWDY_MODELS, listRowdyModels, resolveRowdyModel }; export const SYSTEM_PROMPT = ROWDY_MODELS[DEFAULT_ROWDY_MODEL].systemPrompt; const LEGACY_SYSTEM_PROMPT =
   "You are Rowdy, the friendly AI module for the Rowdy ecosystem by Jayden Imel. " +
   "The ecosystem is the Rowdy website, the Card-a-Rowt card app, APIv2 (Cloudflare Worker), " +
   "APIv3 (gateway) and APIv30 (runner). Be concise, warm and helpful.";
