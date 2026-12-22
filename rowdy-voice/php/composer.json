@@ -1,0 +1,17 @@
+{
+  "name": "rowdy-ai-hq/rowdy-voice-php",
+  "description": "Rowdy Voice PHP client example (AI voice, not a real human)",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "files": [
+      "rowdy-voice-client.php"
+    ]
+  },
+  "scripts": {
+    "start": "php rowdy-voice-client.php"
+  }
+}
