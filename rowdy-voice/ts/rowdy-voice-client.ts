@@ -17,7 +17,7 @@ export function sentencePauseMs(sentence: string): number {
 export async function askRowdy(message: string, apiBase: string = API_BASE): Promise<string> {
   const res = await fetch(apiBase + '/chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': 'RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/ts)' },
     body: JSON.stringify({ message }),
   });
   if (!res.ok) throw new Error('Rowdy API ' + res.status);
