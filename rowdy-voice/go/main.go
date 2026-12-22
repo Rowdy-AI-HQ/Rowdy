@@ -1,7 +1,7 @@
 // Rowdy Voice client example (Go, standard library only).
 // AI voice — not a real human. Browser default: free Kokoro "af_heart",
 // natural rate 0.96, pitch 1.0, brief pauses between sentences.
-// Run: go run main.go "Hello Rowdy"
+// Run: go run . "Hello Rowdy" // Shared config: ../protocol.json (same APIv2/Kokoro settings as ../rowdy-voice.js).
 package main
 
 import (
@@ -48,7 +48,7 @@ func SentencePauseMs(sentence string) int {
 
 func AskRowdy(message string) (string, error) {
 	body, _ := json.Marshal(map[string]string{"message": message})
-	res, err := http.Post(APIBase+"/chat", "application/json", bytes.NewReader(body))
+	req, err := http.NewRequest(http.MethodPost, APIBase+"/chat", bytes.NewReader(body)); if err != nil { return "", err }; req.Header.Set("Content-Type", "application/json"); req.Header.Set("Accept", "application/json"); req.Header.Set("User-Agent", "RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/go)"); res, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return "", err
 	}
