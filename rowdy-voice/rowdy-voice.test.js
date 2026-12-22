@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRowdyVoice, extractReply, voiceSupport, recognitionErrorMessage, APIV2_BASE } from './rowdy-voice.js';
+import { createRowdyVoice, extractReply, voiceSupport, recognitionErrorMessage, chunkText, APIV2_BASE } from './rowdy-voice.js';
 
 class FakeRecognition {
   start() {
@@ -37,7 +37,7 @@ test('talk: recognition transcript -> APIv2 POST -> spoken reply', async () => {
   assert.equal(out.spoke, true);
 });
 
-test('support is honest when recognition is missing', () => {
+test('iPhone speech: unlock, en voice, volume 1, resume, chunking, no immediate cancel', async () => { const spoken = []; let cancels = 0, resumes = 0; const voice = createRowdyVoice({ utteranceCtor: FakeUtterance, synthesis: { speaking: false, pending: false, cancel() { cancels++; }, resume() { resumes++; }, getVoices: () => [{ lang: 'fr-FR' }, { lang: 'en-GB' }, { lang: 'en-US' }], speak(u) { spoken.push(u); if (u.onstart) u.onstart(); if (u.onend) u.onend(); } } }); assert.equal(voice.unlock(), true); assert.ok(resumes > 0); const long = 'Hello Rowdy. '.repeat(30).trim(); assert.ok(chunkText(long).length > 1); assert.ok(chunkText(long).every(c => c.length <= 180)); assert.equal(await voice.speak(long), true); assert.equal(cancels, 0); const real = spoken.filter(u => u.text.trim()); assert.ok(real.length > 1); assert.ok(real.every(u => u.volume === 1 && u.voice && u.voice.lang === 'en-US')); }); test('support is honest when recognition is missing', () => {
   const s = voiceSupport({ isSecureContext: true });
   assert.equal(s.recognition, false);
   assert.match(s.note, /not supported in this browser/);
