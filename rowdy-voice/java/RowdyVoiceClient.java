@@ -1,7 +1,7 @@
 // Rowdy Voice client example (Java 11+, standard library only).
 // AI voice — not a real human. Browser default: free Kokoro "af_heart",
 // natural rate 0.96, pitch 1.0, brief pauses between sentences.
-// Run: java RowdyVoiceClient.java "Hello Rowdy"
+// Run: java RowdyVoiceClient.java "Hello Rowdy" — shared config: ../protocol.json (same APIv2/Kokoro settings as ../rowdy-voice.js).
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -58,7 +58,7 @@ public class RowdyVoiceClient {
 
     public static String askRowdy(String message) throws Exception {
         HttpRequest req = HttpRequest.newBuilder(URI.create(API_BASE + "/chat"))
-            .header("Content-Type", "application/json")
+            .header("Content-Type", "application/json").header("Accept", "application/json").header("User-Agent", "RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/java)")
             .POST(HttpRequest.BodyPublishers.ofString(
                 "{\"message\":\"" + jsonEscape(message) + "\"}"))
             .build();
