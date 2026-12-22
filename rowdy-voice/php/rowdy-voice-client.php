@@ -31,7 +31,7 @@ function ask_rowdy(string $message): string
     $context = stream_context_create([
         'http' => [
             'method' => 'POST',
-            'header' => "Content-Type: application/json\r\n",
+            'header' => "Content-Type: application/json\r\nAccept: application/json\r\nUser-Agent: RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/php)\r\n",
             'content' => json_encode(['message' => $message], JSON_THROW_ON_ERROR),
             'timeout' => 60,
             'ignore_errors' => true,
