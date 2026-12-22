@@ -24,7 +24,8 @@ if (!t.includes("protocol root fix")) {
   if (!m) { console.error("protoTest read miss"); process.exit(1); }
   t = t.replace(m[0], m[0] + `
   // protocol root fix
-  text = text.replace(/new URL\\(['"]\\.\\/?['"], import\\.meta\\.url\\)/, 'new URL("../", import.meta.url)');`);
+  text = text.split('new URL("./", import.meta.url)').join('new URL("../", import.meta.url)').split("new URL('.', import.meta.url)").join('new URL("../", import.meta.url)').split('new URL(".", import.meta.url)').join('new URL("../", import.meta.url)');`);
 }
 writeFileSync(file, t);
 console.log("generator patched");
+
