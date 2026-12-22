@@ -45,3 +45,4 @@ console.log("generator patched");
 
 
 
+.split('"' + NL + '".join').join('"\\\\n".join')
