@@ -1,0 +1,14 @@
+{
+  "name": "rowdy-voice-js",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rowdy Voice JavaScript client example (AI voice, not a real human)",
+  "type": "module",
+  "main": "rowdy-voice-client.js",
+  "scripts": {
+    "start": "node rowdy-voice-client.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
