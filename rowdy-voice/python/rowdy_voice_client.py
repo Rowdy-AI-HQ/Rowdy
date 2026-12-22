@@ -2,7 +2,7 @@
 
 AI voice — not a real human. Browser default: free Kokoro "af_heart",
 natural rate 0.96, pitch 1.0, brief pauses between sentences.
-Run: python3 rowdy_voice_client.py "Hello Rowdy"
+Run: python3 rowdy_voice_client.py "Hello Rowdy" Shared config: ../protocol.json (same APIv2/Kokoro settings as ../rowdy-voice.js).
 """
 import json
 import re
@@ -28,7 +28,7 @@ def ask_rowdy(message, api_base=API_BASE):
     req = urllib.request.Request(
         api_base + "/chat",
         data=json.dumps({"message": message}).encode(),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/python)"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as res:
