@@ -1,0 +1,33 @@
+{
+  "id": "rowdy-2.5",
+  "label": "Rowdy 2.5",
+  "tier": 4,
+  "default": false,
+  "highestBest": false,
+  "temperature": 0.75,
+  "maxTokens": 768,
+  "style": "advanced and thorough: reasoning, trade-offs, caveats, when each option wins",
+  "focus": "deep comparisons, strategy and trade-off analysis",
+  "chat": {
+    "endpoint": "/chat",
+    "bases": [
+      "https://apiv3.areturns13.workers.dev",
+      "https://apiv2.areturns13.workers.dev"
+    ]
+  },
+  "image": {
+    "endpoint": "/image",
+    "baseModel": "@cf/black-forest-labs/flux-1-schnell",
+    "fallbackModel": "@cf/stabilityai/stable-diffusion-xl-base-1.0",
+    "steps": 8,
+    "style": "rich detail, dramatic lighting, layered background",
+    "label": "AI-generated image"
+  },
+  "voice": {
+    "rate": 0.95,
+    "pitch": 0.95,
+    "maxSpeechChars": 1100,
+    "lang": "en-US"
+  },
+  "honesty": "Same base Workers AI as every Rowdy tier; differs by system prompt, temperature, max tokens and image steps."
+}

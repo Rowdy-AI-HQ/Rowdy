@@ -1,0 +1,58 @@
+{
+  "defaultModel": "rowdy-3.0",
+  "endpoint": "/image",
+  "bases": [
+    "https://apiv3.areturns13.workers.dev",
+    "https://apiv2.areturns13.workers.dev"
+  ],
+  "baseModel": "@cf/black-forest-labs/flux-1-schnell",
+  "fallbackModel": "@cf/stabilityai/stable-diffusion-xl-base-1.0",
+  "label": "AI-generated image",
+  "models": [
+    {
+      "id": "rowdy-1.0",
+      "label": "Rowdy 1.0",
+      "steps": 4,
+      "style": "clean simple composition, bold shapes, minimal detail",
+      "client": "models/rowdy-1.0/image/generate.js",
+      "default": false
+    },
+    {
+      "id": "rowdy-1.5",
+      "label": "Rowdy 1.5",
+      "steps": 4,
+      "style": "friendly everyday scene, warm light, clear subject",
+      "client": "models/rowdy-1.5/image/generate.js",
+      "default": false
+    },
+    {
+      "id": "rowdy-2.0",
+      "label": "Rowdy 2.0",
+      "steps": 6,
+      "style": "balanced composition, natural colors, moderate detail",
+      "client": "models/rowdy-2.0/image/generate.js",
+      "default": false
+    },
+    {
+      "id": "rowdy-2.5",
+      "label": "Rowdy 2.5",
+      "steps": 8,
+      "style": "rich detail, dramatic lighting, layered background",
+      "client": "models/rowdy-2.5/image/generate.js",
+      "default": false
+    },
+    {
+      "id": "rowdy-3.0",
+      "label": "Rowdy 3.0",
+      "steps": 8,
+      "style": "highest quality, sharp focus, cinematic light, fine detail",
+      "client": "models/rowdy-3.0/image/generate.js",
+      "default": true
+    }
+  ],
+  "websites": [
+    "Rowdy-Website model picker + image form",
+    "Card-a-Rowt palmAi model picker + image form"
+  ],
+  "honesty": "Real Workers AI output only; failures return an error and no fake image. No keys in any page."
+}

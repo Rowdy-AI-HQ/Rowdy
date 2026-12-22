@@ -1,17 +1,19 @@
 # Rowdy models
 
-Five working tiers. **Rowdy 3.0 is the highest/best and the default** on the website picker, in APIv2, and in `src/ai.js`.
+Five working tiers; Rowdy 3.0 highest/best/default everywhere (website picker, palmAi picker, API, router, image generation).
 
-| Model | Temperature | Max tokens | Style |
-|---|---:|---:|---|
-| [Rowdy 1.0](rowdy-1.0/README.md) (`rowdy-1.0`) | 0.2 | 256 | Fast, brief, simple |
-| [Rowdy 1.5](rowdy-1.5/README.md) (`rowdy-1.5`) | 0.4 | 384 | Everyday friendly + short explanation |
-| [Rowdy 2.0](rowdy-2.0/README.md) (`rowdy-2.0`) | 0.6 | 512 | Balanced, structured, examples |
-| [Rowdy 2.5](rowdy-2.5/README.md) (`rowdy-2.5`) | 0.75 | 768 | Advanced, thorough, trade-offs/caveats |
-| [Rowdy 3.0](rowdy-3.0/README.md) (`rowdy-3.0`) | 0.65 | 1024 | **Highest/best — default**, deepest/most thorough |
+| Model | Tier | Temp | Max tokens | Image steps | Style |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Rowdy 1.0 (rowdy-1.0) | 1 | 0.2 | 256 | 4 | fast, brief, simple: 1-3 short sentences, plain words, no preamble |
+| Rowdy 1.5 (rowdy-1.5) | 2 | 0.4 | 384 | 4 | everyday friendly: answer, one short explanation, one concrete example |
+| Rowdy 2.0 (rowdy-2.0) | 3 | 0.6 | 512 | 6 | balanced and structured: headings or bullets, practical steps, one example |
+| Rowdy 2.5 (rowdy-2.5) | 4 | 0.75 | 768 | 8 | advanced and thorough: reasoning, trade-offs, caveats, when each option wins |
+| Rowdy 3.0 (rowdy-3.0) | 5 | 0.65 | 1024 | 8 | highest/best/default: direct answer first, deep analysis, verify facts and numbers, edge cases, complete working code when asked |
 
-Each folder has real code: `index.js` (model definition, `chatOptions()`, `applyToRequest()`) plus a README. [`index.js`](index.js) is the registry: `ROWDY_MODELS`, `DEFAULT_ROWDY_MODEL = "rowdy-3.0"`, `resolveRowdyModel(id)` (empty -> 3.0, unknown -> null), and `listRowdyModels()`.
+Honest note: same base Workers AI for all tiers, not separately trained weights; differ by system prompt, temperature, max tokens, image steps.
 
-Use via API: `POST https://apiv3.areturns13.workers.dev/chat {"message":"...","model":"rowdy-2.5"}` (gateway -> APIv2), list with `GET https://apiv2.areturns13.workers.dev/models`, or pick a model on the [website](https://rowdy-ai-hq.github.io/Rowdy-Website/).
+Each models/rowdy-*/ has index.js, README.md and real code in src/ (chat), config/, prompts/, image/, voice/, tests/, examples/, docs/.
 
-Honest note: all tiers run on the same base Workers AI models. Tiers differ by system prompt, temperature, and max-token budget — not separate trained weights. Chat responses report `model` (Rowdy tier), `baseModel` (actual Workers AI model used), `temperature`, and `maxTokens`.
+Root folders: registry/ (catalog+validation), router/ (tier picking, uncertain -> 3.0), shared/ (APIv3/APIv2 client), image-generation/ (connected to all five model folders, POST /image flux-1-schnell, browser client, download, AI-generated label), image/ (re-export), tests/.
+
+API: POST https://apiv2.areturns13.workers.dev/chat {"message":"...","model":"rowdy-3.0"} · POST /image {"prompt":"...","model":"rowdy-3.0"} · GET /models. Regenerate: node tools/generate-model-files.mjs

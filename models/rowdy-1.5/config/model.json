@@ -1,0 +1,33 @@
+{
+  "id": "rowdy-1.5",
+  "label": "Rowdy 1.5",
+  "tier": 2,
+  "default": false,
+  "highestBest": false,
+  "temperature": 0.4,
+  "maxTokens": 384,
+  "style": "everyday friendly: answer, one short explanation, one concrete example",
+  "focus": "homework help and everyday questions with examples",
+  "chat": {
+    "endpoint": "/chat",
+    "bases": [
+      "https://apiv3.areturns13.workers.dev",
+      "https://apiv2.areturns13.workers.dev"
+    ]
+  },
+  "image": {
+    "endpoint": "/image",
+    "baseModel": "@cf/black-forest-labs/flux-1-schnell",
+    "fallbackModel": "@cf/stabilityai/stable-diffusion-xl-base-1.0",
+    "steps": 4,
+    "style": "friendly everyday scene, warm light, clear subject",
+    "label": "AI-generated image"
+  },
+  "voice": {
+    "rate": 1.02,
+    "pitch": 1,
+    "maxSpeechChars": 520,
+    "lang": "en-US"
+  },
+  "honesty": "Same base Workers AI as every Rowdy tier; differs by system prompt, temperature, max tokens and image steps."
+}

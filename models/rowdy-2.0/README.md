@@ -1,15 +1,7 @@
-# Rowdy 2.0 (`rowdy-2.0`)
+# Rowdy 2.0 (rowdy-2.0)
 
-Balanced answers with clear structure and examples.
+Balanced and structured: headings or bullets, practical steps, one example. Best for plans, comparisons, how-to guides, structured summaries. Temperature 0.6, max tokens 512, image steps 6.
 
-| Setting | Value |
-|---|---|
-| Temperature | 0.6 |
-| Max tokens | 512 |
-| Default | No — Rowdy 3.0 is the highest/best default |
+Honest note: same base Workers AI as every Rowdy tier; differs by system prompt, temperature, max tokens and image steps.
 
-Code: [`index.js`](index.js) exports `model`, `chatOptions(messages)`, and `applyToRequest(body)`. Wired into `src/ai.js` and APIv2 `POST /chat` with `{"message":"...","model":"rowdy-2.0"}`.
-
-Honest note: all Rowdy tiers run on the same base Workers AI models; this tier differs by system prompt, temperature, and max-token budget — not separate trained weights.
-
-Try it on the [website model picker](https://rowdy-ai-hq.github.io/Rowdy-Website/) or see [all models](../README.md).
+Folders: [src/](src/chat.js) chat · [config/](config/model.json) parameters · [prompts/](prompts/system.js) prompt builders · [image/](image/generate.js) image client · [voice/](voice/voice.js) speech · [tests/](tests/model.test.js) · [examples/](examples/chat-and-image.js) · [docs/](docs/MODEL.md). Images also route through [models/image-generation/](../image-generation/README.md).

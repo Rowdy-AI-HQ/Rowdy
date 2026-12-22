@@ -1,0 +1,56 @@
+{
+  "defaultModel": "rowdy-3.0",
+  "honesty": "All five tiers share the same base Workers AI; they differ by system prompt, temperature, max tokens and image steps.",
+  "models": [
+    {
+      "id": "rowdy-1.0",
+      "label": "Rowdy 1.0",
+      "tier": 1,
+      "temperature": 0.2,
+      "maxTokens": 256,
+      "imageSteps": 4,
+      "default": false,
+      "folder": "models/rowdy-1.0"
+    },
+    {
+      "id": "rowdy-1.5",
+      "label": "Rowdy 1.5",
+      "tier": 2,
+      "temperature": 0.4,
+      "maxTokens": 384,
+      "imageSteps": 4,
+      "default": false,
+      "folder": "models/rowdy-1.5"
+    },
+    {
+      "id": "rowdy-2.0",
+      "label": "Rowdy 2.0",
+      "tier": 3,
+      "temperature": 0.6,
+      "maxTokens": 512,
+      "imageSteps": 6,
+      "default": false,
+      "folder": "models/rowdy-2.0"
+    },
+    {
+      "id": "rowdy-2.5",
+      "label": "Rowdy 2.5",
+      "tier": 4,
+      "temperature": 0.75,
+      "maxTokens": 768,
+      "imageSteps": 8,
+      "default": false,
+      "folder": "models/rowdy-2.5"
+    },
+    {
+      "id": "rowdy-3.0",
+      "label": "Rowdy 3.0",
+      "tier": 5,
+      "temperature": 0.65,
+      "maxTokens": 1024,
+      "imageSteps": 8,
+      "default": true,
+      "folder": "models/rowdy-3.0"
+    }
+  ]
+}

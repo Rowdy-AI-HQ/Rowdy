@@ -1,15 +1,7 @@
-# Rowdy 3.0 (`rowdy-3.0`) — highest/best, default
+# Rowdy 3.0 (rowdy-3.0) — highest/best (default)
 
-Deepest, most thorough answers: deep analysis, structure, verification, edge cases, and complete code when relevant.
+Highest/best/default: direct answer first, deep analysis, verify facts and numbers, edge cases, complete working code when asked. Best for hard problems, code, verification, final-quality drafts. Temperature 0.65, max tokens 1024, image steps 8.
 
-| Setting | Value |
-|---|---|
-| Temperature | 0.65 |
-| Max tokens | 1024 |
-| Default | **Yes — highest/best tier, default on the website, in APIv2, and in `src/ai.js`** |
+Honest note: same base Workers AI as every Rowdy tier; differs by system prompt, temperature, max tokens and image steps.
 
-Code: [`index.js`](index.js) exports `model`, `chatOptions(messages)`, and `applyToRequest(body)`. Wired into `src/ai.js` and APIv2 `POST /chat` with `{"message":"...","model":"rowdy-3.0"}` (also used when no model is sent).
-
-Honest note: all Rowdy tiers run on the same base Workers AI models; Rowdy 3.0 differs by the most thorough system prompt, its temperature, and the largest max-token budget — not separate trained weights.
-
-Try it on the [website model picker](https://rowdy-ai-hq.github.io/Rowdy-Website/) or see [all models](../README.md).
+Folders: [src/](src/chat.js) chat · [config/](config/model.json) parameters · [prompts/](prompts/system.js) prompt builders · [image/](image/generate.js) image client · [voice/](voice/voice.js) speech · [tests/](tests/model.test.js) · [examples/](examples/chat-and-image.js) · [docs/](docs/MODEL.md). Images also route through [models/image-generation/](../image-generation/README.md).

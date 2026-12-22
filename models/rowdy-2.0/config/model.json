@@ -1,0 +1,33 @@
+{
+  "id": "rowdy-2.0",
+  "label": "Rowdy 2.0",
+  "tier": 3,
+  "default": false,
+  "highestBest": false,
+  "temperature": 0.6,
+  "maxTokens": 512,
+  "style": "balanced and structured: headings or bullets, practical steps, one example",
+  "focus": "plans, comparisons, how-to guides, structured summaries",
+  "chat": {
+    "endpoint": "/chat",
+    "bases": [
+      "https://apiv3.areturns13.workers.dev",
+      "https://apiv2.areturns13.workers.dev"
+    ]
+  },
+  "image": {
+    "endpoint": "/image",
+    "baseModel": "@cf/black-forest-labs/flux-1-schnell",
+    "fallbackModel": "@cf/stabilityai/stable-diffusion-xl-base-1.0",
+    "steps": 6,
+    "style": "balanced composition, natural colors, moderate detail",
+    "label": "AI-generated image"
+  },
+  "voice": {
+    "rate": 0.98,
+    "pitch": 0.98,
+    "maxSpeechChars": 800,
+    "lang": "en-US"
+  },
+  "honesty": "Same base Workers AI as every Rowdy tier; differs by system prompt, temperature, max tokens and image steps."
+}
