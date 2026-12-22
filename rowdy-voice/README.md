@@ -35,3 +35,23 @@ voice.stop(); // abort recognition, the APIv2 request, and speech
 ## Tests
 
 `rowdy-voice.test.js` (node:test, fake recognition/synthesis/fetch) covers transcript → APIv2 POST → spoken reply, honest support, and empty-reply rejection. Run from the repo root: `npm test`.
+
+
+## iPhone sound
+
+Speech is unlocked inside the tap gesture (orb / Ask Rowdy send / voice button / unmute): a short silent utterance plus `speechSynthesis.resume()` and a silent audio element for the fallback. Replies pick an English voice (exact `en-US` first), volume 1, are chunked to ≤180 characters, never `cancel()` immediately before speaking (iOS drops those utterances; if busy we cancel then wait 300ms), and resume if paused. Settings (⚙) has a **🔊 Speak test** button; status shows speaking or the speech error. On iPhone also turn off Silent Mode and turn the volume up.
+
+## External options compared (2026-12-22)
+
+| Option | What it is | License | Server/key? | iPhone/browser fit | Verdict vs ours |
+|---|---|---|---|---|---|
+| Ours (Web Speech API) | Native recognition + synthesis | Browser built-in | No server, no key | Safari recognition + synthesis, with the unlock fixes above | Best primary: zero download, native voice |
+| [Kokoro / kokoro-js](https://github.com/hexgrad/kokoro) | In-browser neural TTS (82M model, WASM/WebGPU) | Apache-2.0 | No server, no key; model downloads from Hugging Face on first use | Works in browser; WASM on iPhone is slow/heavy, first load is a model download | **Chosen fallback**: lazy-loaded only if native synthesis fails |
+| [Whisper Web](https://github.com/xenova/whisper-web) + [transformers.js](https://github.com/huggingface/transformers.js) | In-browser Whisper speech recognition | transformers.js Apache-2.0; whisper-web repo has no license file | No server, no key; model download | Heavy on iPhone (WASM/WebGPU limits), slower than native | Possible future recognition fallback, not added: size/speed/license-file risk |
+| [Pipecat](https://github.com/pipecat-ai/pipecat) | Python realtime voice-agent framework | BSD-2-Clause | Needs a server plus STT/TTS/LLM provider keys (or self-hosted models) | Browser client via WebRTC, brain on server | Best if Rowdy later needs true realtime duplex; overkill/no-key fails today |
+| [LiveKit Agents](https://github.com/livekit/agents) | Realtime voice agents over WebRTC rooms | Apache-2.0 | Needs LiveKit server/cloud + provider keys | Excellent iPhone WebRTC | Same as Pipecat: future realtime option, needs server/key |
+| [Coqui TTS](https://github.com/coqui-ai/TTS) | Python deep-learning TTS toolkit | MPL-2.0 | Self-hosted server/GPU; model licenses vary | Not a browser library | No: server-side only |
+| [EasySpeech](https://github.com/leaonline/easy-speech) | speechSynthesis wrapper | No license detected by GitHub | No server, no key | Same native synthesis underneath | No gain over our own unlock/chunk code; license unclear |
+| [piper-tts-web](https://github.com/Mintplex-Labs/piper-tts-web) | Piper TTS models in browser | No license detected by GitHub | No server, no key; voice model download | WASM, robotic voices | Kokoro sounds better and is Apache-2.0 |
+
+Fallback rule: native speech first; only on failure/unsupported does Rowdy Voice lazy-load Kokoro-JS from jsDelivr (`kokoro-js@1.2.1`, q8, WASM, voice `af_heart`) and play it through the gesture-unlocked audio element, with a status line while the model downloads.
