@@ -3,7 +3,7 @@
 // Kokoro "af_heart" voice by default at a natural rate (0.96) and pitch (1.0),
 // pausing briefly between sentences. This starter asks the Rowdy API for a
 // reply and splits it into sentences ready for any text-to-speech engine.
-// Run: node rowdy-voice-client.js "Hello Rowdy"
+// Run: node rowdy-voice-client.js "Hello Rowdy" — shared config: ../protocol.json (same APIv2/Kokoro settings as ../rowdy-voice.js).
 export const API_BASE = 'https://apiv2.areturns13.workers.dev';
 export const VOICE = { engine: 'kokoro', voice: 'af_heart', rate: 0.96, pitch: 1.0 };
 
@@ -18,7 +18,7 @@ export function sentencePauseMs(sentence) {
 export async function askRowdy(message, apiBase = API_BASE) {
   const res = await fetch(apiBase + '/chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': 'RowdyVoice/1.0 (+https://github.com/Rowdy-AI-HQ/Rowdy/tree/main/rowdy-voice/js)' },
     body: JSON.stringify({ message }),
   });
   if (!res.ok) throw new Error('Rowdy API ' + res.status);
